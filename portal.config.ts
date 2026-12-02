@@ -1,33 +1,25 @@
 /**
- * This portal's configuration: the only file a fork needs to edit.
- * What each field means: src/config.ts. Generate one with `npm run setup`;
- * check it against the live API with `npm run check`.
- *
- * This default is a worked example: the Province of Bohol. Its three DPWH
- * district engineering offices bring in every DPWH line listed under them;
- * the place name brings in lines from all four programs whose title names
- * Bohol (Central Office projects, farm-to-market roads, health facilities,
- * irrigation). More examples in examples/.
+ * Budget transparency portal for Nampicuan, Nueva Ecija.
+ * Check the scope against the live API with `npm run check -- --verbose`.
  */
 import { defineConfig } from './src/config';
 
 export default defineConfig({
-  id: 'bohol-province',
-  kind: 'province',
-  name: 'Province of Bohol',
-  shortName: 'Bohol',
-  operator: { name: 'BetterGov.ph', url: 'https://bettergov.ph' },
-  // Where this example is deployed. Change it (or remove it) in your fork.
-  siteUrl: 'https://transparency-portal.bettergov.workers.dev',
+  id: 'nampicuan',
+  kind: 'municipality',
+  name: 'Nampicuan Budget Transparency Portal',
+  shortName: 'Nampicuan',
+  operator: { name: 'Independent community project' },
   scope: {
-    offices: [
-      'Bohol 1st District Engineering Office',
-      'Bohol 2nd District Engineering Office',
-      'Bohol 3rd District Engineering Office',
+    // Match Nampicuan by name without importing the district office's whole ledger.
+    places: [{ label: 'Nampicuan', region: 'III' }],
+    districts: ['leg:nueva-ecija:1st'],
+    exclude: [
+      {
+        key: 'gaa:05-001|concreting of brgy sta rita to brgy nampicuan fmr brgy sta rita to brgy nampicuanaurora  isabela',
+        reason: 'The published title places this farm-to-market road in Aurora, Isabela.',
+      },
     ],
-    places: [{ label: 'Bohol', region: 'VII' }],
-    districts: ['leg:bohol:1st', 'leg:bohol:2nd', 'leg:bohol:3rd'],
-    exclude: [],
   },
   reporting: { enabled: false },
 });
