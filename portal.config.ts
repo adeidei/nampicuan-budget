@@ -9,6 +9,7 @@ export default defineConfig({
   kind: 'municipality',
   name: 'Nampicuan Budget Transparency Portal',
   shortName: 'Nampicuan',
+  siteUrl: 'https://nampicuan-budget.vercel.app',
   operator: { name: 'Independent community project' },
   scope: {
     // Match Nampicuan by name without importing the district office's whole ledger.
